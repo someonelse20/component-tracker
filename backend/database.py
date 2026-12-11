@@ -1,7 +1,8 @@
 from sqlalchemy import create_engine, Column, Integer, Float, String
 from sqlalchemy.orm import declarative_base
+import os
 
-engine = create_engine("sqlite:///database.db")
+engine = create_engine("sqlite:///data/components.db")
 base = declarative_base()
 
 
@@ -65,3 +66,13 @@ class Regulator(base):
     current_out = Column(Float)
     efficiency = Column(Float)
     package = Column(String)
+
+
+if __name__ == "__main__":
+    db_path = engine.url.database or ""
+    db_dir = os.path.dirname(db_path)
+    if db_dir:
+        os.makedirs(db_dir, exist_ok=True)
+
+    base.metadata.create_all(engine)
+    print("Tables created successfully in", engine.url.database)
