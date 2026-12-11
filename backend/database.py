@@ -1,9 +1,11 @@
 from sqlalchemy import create_engine, inspect, Column, Integer, Float, String
-from sqlalchemy.orm import declarative_base
+from sqlalchemy.orm import declarative_base, sessionmaker
 import os
 
 engine = create_engine("sqlite:///data/components.db")
 base = declarative_base()
+Session = sessionmaker(bind=engine)
+session = Session()
 
 
 class Capacitor(base):
@@ -95,8 +97,8 @@ def add_capacitor(
         voltage=voltage,
         package=package,
     )
-    db.session.add(cap)
-    db.session.flush()
+    session.add(cap)
+    session.flush()
     return cap
 
 
@@ -124,8 +126,8 @@ def add_resistor(
         power=power,
         package=package,
     )
-    db.session.add(res)
-    db.session.flush()
+    session.add(res)
+    session.flush()
     return res
 
 
@@ -166,8 +168,8 @@ def add_inductor(
         length=length,
         package=package,
     )
-    db.session.add(ind)
-    db.session.flush()
+    session.add(ind)
+    session.flush()
     return ind
 
 
@@ -200,8 +202,8 @@ def add_oscillator(
         capacitance=capacitance,
         package=package,
     )
-    db.session.add(osc)
-    db.session.flush()
+    session.add(osc)
+    session.flush()
     return osc
 
 
@@ -246,8 +248,8 @@ def add_regulator(
         efficiency=efficiency,
         package=package,
     )
-    db.session.add(reg)
-    db.session.flush()
+    session.add(reg)
+    session.flush()
     return reg
 
 
