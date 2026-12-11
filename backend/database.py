@@ -44,6 +44,13 @@ class Inductor(base):
 class oscillator(base):
     __tablename__ = "oscillators"
 
+    component_id = Column(String, primary_key=True)
+    quantity = Column(Integer)
+    oscillator_type = Column(String)
+    frequency = Column(Float)
+    capacitance = Column(Float)
+    package = Column(String)
+
 
 class Regulator(base):
     __tablename__ = "regulators"
